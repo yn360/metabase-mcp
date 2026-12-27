@@ -4,7 +4,7 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 
-const VERSION = '1.2.1';
+const VERSION = '1.2.2';
 import {
   ListResourcesRequestSchema,
   ReadResourceRequestSchema,
@@ -1236,6 +1236,12 @@ export class MetabaseServer {
           resource_name: 'Metabase MCP',
         };
         app.get(`/.well-known/oauth-authorization-server${base}`, (_req, res) => {
+          res.json(authorizationServerMetadata);
+        });
+        app.get(`${base}/.well-known/oauth-authorization-server`, (_req, res) => {
+          res.json(authorizationServerMetadata);
+        });
+        app.get(`${base}/.well-known/openid-configuration`, (_req, res) => {
           res.json(authorizationServerMetadata);
         });
         app.get('/.well-known/oauth-authorization-server', (_req, res) => {
